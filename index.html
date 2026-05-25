@@ -8,6 +8,38 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    
+    <main>
+        <header class="page-header">
+            <h1>My Library</h1>
+            <button id="new-book-button" type="button">New Book</button>
+        </header>
+
+        <div id="library-container" class="library-container"></div>
+
+        <dialog id="new-book-dialog">
+            <form id="new-book-form">
+                <h2>Add a New Book</h2>
+
+                <label for="title">Title</label>
+                <input id="title" name="title" type="text" required>
+
+                <label for="author">Author</label>
+                <input id="author" name="author" type="text" required>
+
+                <label for="pages">Number of pages</label>
+                <input id="pages" name="pages" type="number" min="1" required>
+
+                <label class="checkbox-label" for="read">
+                    <input id="read" name="read" type="checkbox">
+                    I have read this book
+                </label>
+
+                <div class="form-actions">
+                    <button id="cancel-button" type="button">Cancel</button>
+                    <button type="submit">Add Book</button>
+                </div>
+            </form>
+        </dialog>
+    </main>
 </body>
 </html>
