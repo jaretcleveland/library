@@ -1,5 +1,3 @@
-// javascript
-
 const myLibrary = [];
 const newBookDialog = document.querySelector("#new-book-dialog");
 const newBookForm = document.querySelector("#new-book-form");
