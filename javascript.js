@@ -5,17 +5,21 @@ const newBookButton = document.querySelector("#new-book-button");
 const cancelButton = document.querySelector("#cancel-button");
 const libraryContainer = document.querySelector("#library-container");
 
-function Book(title, author, pages, read) { // Constructor function for creating book objects
-  this.id = crypto.randomUUID(); // Generate a unique ID for each book using the crypto API
-  this.title = title;
-  this.author = author;
-  this.pages = pages;
-  this.read = read;
+
+class Book {
+  constructor(title, author, pages, read) { // Constructor method for creating book objects
+    this.id = crypto.randomUUID(); // Generate a unique ID for each book using the crypto API
+    this.title = title;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
+  }
+
+  toggleRead () { // This is a prototype method, so it can be called on any instance of the Book class.
+    this.read =! this.read; // Flip the boolean value of the read property
+  }
 }
 
-Book.prototype.toggleRead = function () { // Prototype function to toggle the read status of a book instance
-  this.read = !this.read; // Flip the boolean value of the read property
-};
 
 function addBookToLibrary(title, author, pages, read) { // Function to create a new book and add it to the library
   const book = new Book(title, author, pages, read);
